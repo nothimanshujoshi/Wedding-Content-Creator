@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding Storyteller | Editorial Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf7f5;
+            --primary: #7b2d3a;
+            --accent: #d6a6a1;
+            --gold: #c9a24d;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); font-family: 'Poppins', sans-serif; color: #333; line-height: 1.8; overflow-x: hidden; }
+
+        /* --- 1. MINIMAL POETIC OPENING --- */
+        .editorial-open {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10%;
+            background: linear-gradient(to bottom, #fff, var(--bg));
+        }
+
+        .editorial-open .content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .editorial-open h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: softSlideUp 2s forwards;
+        }
+
+        .editorial-open p {
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: var(--gold);
+            opacity: 0;
+            animation: softSlideUp 2s forwards 0.5s;
+        }
+
+        @keyframes softSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 2. THE REEL STRIP (Vertical Motion) --- */
+        .reel-strip {
+            display: flex;
+            gap: 20px;
+            padding: 50px 2%;
+            overflow-x: auto;
+            scrollbar-width: none; /* Hide scrollbar */
+        }
+
+        .reel-strip::-webkit-scrollbar { display: none; }
+
+        .reel-item {
+            min-width: 320px;
+            height: 570px;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reel-item:hover { transform: scale(1.03) translateY(-10px); }
+
+        .reel-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .reel-caption {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            padding: 40px 30px;
+            background: linear-gradient(transparent, rgba(123, 45, 58, 0.8));
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+        }
+
+        /* --- 3. OVERLAP STORYTELLING --- */
+        .overlap-section {
+            padding: 150px 10%;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .overlap-img {
+            position: relative;
+            z-index: 1;
+        }
+
+        .overlap-img img {
+            width: 85%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .overlap-text {
+            background: var(--white);
+            padding: 80px;
+            margin-left: -150px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.03);
+            border-radius: 4px;
+        }
+
+        /* --- 4. ASYMMETRIC MOSAIC --- */
+        .mosaic-v2 {
+            padding: 100px 5%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .mosaic-v2 div { border-radius: 8px; overflow: hidden; }
+        .m-1 { grid-column: 1 / 7; grid-row: 1 / 3; }
+        .m-2 { grid-column: 7 / 13; grid-row: 1 / 2; }
+        .m-3 { grid-column: 7 / 10; grid-row: 2 / 3; }
+        .m-4 { grid-column: 10 / 13; grid-row: 2 / 3; }
+
+        .mosaic-v2 img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
+        .mosaic-v2 div:hover img { transform: scale(1.1) rotate(1deg); }
+
+        /* --- 5. ABOUT THE CREATOR (Added Section) --- */
+        .about-creator {
+            padding: 120px 10%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .about-portrait {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            text-align: center;
+        }
+
+        .about-portrait img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--gold);
+            padding: 10px;
+        }
+
+        .about-portrait::after {
+            content: "Behind the Lens";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        .about-info {
+            flex: 1.5;
+            min-width: 320px;
+        }
+
+        .about-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .about-info p {
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* --- 6. BOOKING INVITE CARD --- */
+        .booking-v2 { padding: 100px 10%; background: #fdfcfb; }
+        .luxury-card {
+            background: var(--white);
+            padding: 80px;
+            border: 0.5px solid #eee;
+            box-shadow: 0 40px 100px rgba(123, 45, 58, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 30px; }
+        label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+        input, select, textarea { width: 100%; border: none; border-bottom: 1px solid #ddd; padding: 10px 0; font-family: inherit; outline: none; background: transparent; }
+        
+        .submit-v2 {
+            background: var(--primary);
+            color: white;
+            padding: 20px 60px;
+            border: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: block;
+            margin: 50px auto 0;
+            transition: 0.4s;
+        }
+
+        .submit-v2:hover { background: var(--gold); transform: translateY(-3px); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .overlap-section { grid-template-columns: 1fr; padding: 50px 5%; }
+            .overlap-text { margin-left: 0; margin-top: -50px; padding: 40px; }
+            .form-row { grid-template-columns: 1fr; }
+            .mosaic-v2 { display: flex; flex-direction: column; }
+            .about-creator { flex-direction: column; text-align: center; padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="editorial-open">
+        <div class="content">
+            <p>Ever After Shots Presents</p>
+            <h1>“I don’t shoot weddings.<br>I capture what love feels like.”</h1>
+        </div>
+    </section>
+
+    <div class="reel-strip">
+        <div class="reel-item">
+            <img src="https://images.pexels.com/photos/30672290/pexels-photo-30672290.jpeg" alt="Story 1">
+            <div class="reel-caption">The Haldi Laughter</div>
+        </div>
+        <div class="reel-item">
+            <img src="https://images.pexels.com/photos/32121489/pexels-photo-32121489.jpeg" alt="Story 2">
+            <div class="reel-caption">The Nervous Smiles</div>
+        </div>
+        <div class="reel-item">
+            <img src="https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg" alt="Story 3">
+            <div class="reel-caption">The Stolen Glances</div>
+        </div>
+        <div class="reel-item">
+            <img src="https://images.pexels.com/photos/32212931/pexels-photo-32212931.jpeg" alt="Story 4">
+            <div class="reel-caption">The Forever Vows</div>
+        </div>
+    </div>
+
+    <section class="overlap-section">
+        <div class="overlap-img">
+            <img src="https://images.pexels.com/photos/7942068/pexels-photo-7942068.jpeg" alt="Candid Story">
+        </div>
+        <div class="overlap-text">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;">The Art of Being Invisible.</h2>
+            <p>I focus on moments you don’t plan—the tight hugs, the tears that come without warning, and the quiet celebrations in between the chaos.</p>
+        </div>
+    </section>
+
+    <section class="mosaic-v2">
+        <div class="m-1"><img src="https://images.pexels.com/photos/1589216/pexels-photo-1589216.jpeg" alt="Rituals"></div>
+        <div class="m-2"><img src="https://images.pexels.com/photos/11652319/pexels-photo-11652319.jpeg" alt="Couple"></div>
+        <div class="m-3"><img src="https://images.pexels.com/photos/14743768/pexels-photo-14743768.jpeg" alt="Hands"></div>
+        <div class="m-4"><img src="https://images.pexels.com/photos/20820487/pexels-photo-20820487.jpeg" alt="Details"></div>
+    </section>
+
+    <section class="about-creator">
+        <div class="about-portrait">
+            <img src="https://images.pexels.com/photos/7676487/pexels-photo-7676487.jpeg" alt="The Creator">
+        </div>
+        <div class="about-info">
+            <h2>The Voice Behind the Camera.</h2>
+            <p>I am a visual storyteller dedicated to capturing the raw, unfiltered vibe of modern weddings. My approach is simple: I stay in the shadows so you can stay in the moment.</p>
+            <p>Specializing in a reel-first delivery, I bridge the gap between high-end cinematic filming and the instant joy of social sharing. I believe every love story is a limited edition, which is why I only take a few select weddings each month to ensure every frame gets my full heart.</p>
+        </div>
+    </section>
+
+    <section class="booking-v2">
+        <div class="luxury-card">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--primary);">Save Your Story</h2>
+                <p style="color: var(--gold); letter-spacing: 3px; font-size: 0.8rem;">INQUIRE FOR 2026 DATES</p>
+            </div>
+            
+            <form>
+                <div class="form-row">
+                    <div><label>Full Name</label><input type="text" placeholder="e.g. Ananya Sharma"></div>
+                    <div><label>Instagram Handle</label><input type="text" placeholder="@ananya_stories"></div>
+                </div>
+                <div class="form-row">
+                    <div><label>Wedding Date</label><input type="text" placeholder="DD / MM / YYYY"></div>
+                    <div><label>Wedding City</label><input type="text" placeholder="e.g. Udaipur"></div>
+                </div>
+                <div class="form-row">
+                    <div><label>Budget Range</label>
+                        <select>
+                            <option>₹50k - ₹80k</option>
+                            <option>₹80k - ₹1.5 Lakh</option>
+                            <option>Above ₹1.5 Lakh</option>
+                        </select>
+                    </div>
+                    <div><label>Functions</label><input type="text" placeholder="Haldi, Wedding, etc."></div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <label>Tell me about your love story</label>
+                    <textarea rows="4" placeholder="How did you meet? What's the vibe of your wedding?"></textarea>
+                </div>
+                <button type="button" class="submit-v2">Check Availability</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 100px 5%; border-top: 1px solid #eee;">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary); font-style: italic;">One Day. One Story. Captured Forever.</h2>
+        <div style="margin: 40px 0;">
+            <a href="#" style="color: var(--gold); text-decoration: none; margin: 0 20px; letter-spacing: 2px;">INSTAGRAM</a>
+            <a href="#" style="color: var(--gold); text-decoration: none; margin: 0 20px; letter-spacing: 2px;">WHATSAPP</a>
+        </div>
+        <p style="font-size: 0.7rem; opacity: 0.5;">&copy; 2026 Ever After Shots WEDDING STORIES</p>
+    </footer>
+
+</body>
+</html>
